@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/png" href="/favicon.ico" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+    <!-- Primary Meta Tags -->
+    <title>CivicPulse - Report & Track Civic Issues | Community-Driven Governance</title>
+    <meta name="title" content="CivicPulse - Report & Track Civic Issues | Community-Driven Governance" />
+    <meta name="description" content="Report civic issues like potholes, water leakage, streetlights & more. Track resolution progress in real-time. Join thousands of citizens building better communities through transparent governance." />
+    <meta name="author" content="CivicPulse" />
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://civicpulse.gov/" />
+    <meta property="og:title" content="CivicPulse - Report & Track Civic Issues" />
+    <meta property="og:description" content="Report civic issues and track their resolution. Transparent, fast, community-driven governance." />
+    
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@CivicPulse" />
+    <meta name="twitter:title" content="CivicPulse - Report & Track Civic Issues" />
+    <meta name="twitter:description" content="Report civic issues and track their resolution. Transparent, fast, community-driven governance." />
+    
+    <!-- Theme Color -->
+    <meta name="theme-color" content="#0F766E" />
+    
+    <!-- Keywords -->
+    <meta name="keywords" content="civic issues, report pothole, municipal complaints, city services, community engagement, transparent governance, issue tracking" />
+  </head>
+  <body>
+    <!-- Set googtrans cookie BEFORE translate script loads - required for auto-translation -->
+    <script>
+      (function() {
+        var lang = localStorage.getItem('civicpulse_lang');
+        if (lang && lang !== 'en') {
+          document.cookie = 'googtrans=/en/' + lang + '; path=/; max-age=86400';
+        } else if (lang === 'en') {
+          document.cookie = 'googtrans=; path=/; max-age=0';
+        }
+      })();
+    </script>
+    <div id="root"></div>
+    <!-- Google Translate: cookie-based, reload applies translation (avoids React re-render conflict) -->
+    <div id="google_translate_element" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;"></div>
+    <script>
+      window.googleTranslateElementInit = function() {
+        new google.translate.TranslateElement({
+          pageLanguage: 'en',
+          includedLanguages: 'en,te,hi,ta,ml,kn,bn,gu,mr,pa,ur,or,as,zh-CN,zh-TW,ja,ko,es,fr,de,pt,it,ru,ar,tr,vi,th,id,ms,nl,pl,uk,fa,sw,am,ne,si,my,km',
+          layout: google.translate.TranslateElement.InlineLayout.SIMPLE,
+          autoDisplay: false
+        }, 'google_translate_element');
+        var saved = localStorage.getItem('civicpulse_lang');
+        if (saved && saved !== 'en') {
+          function triggerTranslate() {
+            var el = document.querySelector('.goog-te-combo');
+            if (el && el.options.length) {
+              try {
+                el.value = saved;
+                el.dispatchEvent(new Event('change', { bubbles: true }));
+              } catch (e) {}
+            }
+          }
+          setTimeout(triggerTranslate, 500);
+          setTimeout(triggerTranslate, 1500);
+        }
+      };
+    </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" defer></script>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

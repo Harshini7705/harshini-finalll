@@ -1,0 +1,132 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --primary: 199 89% 48%;
+    --primary-foreground: 0 0% 100%;
+    --background: 220 20% 97%;
+    --foreground: 222 47% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+    --secondary: 220 14% 96%;
+    --secondary-foreground: 222 47% 25%;
+    --muted: 220 14% 96%;
+    --muted-foreground: 220 9% 46%;
+    --accent: 199 89% 48%;
+    --accent-foreground: 0 0% 100%;
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 220 13% 91%;
+    --input: 220 13% 91%;
+    --ring: 199 89% 48%;
+    --radius: 0.75rem;
+    --sidebar-background: 222 47% 11%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 222 35% 16%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 18%;
+    --sidebar-ring: 199 89% 48%;
+    --sidebar-foreground: 210 40% 98%;
+    --status-reported: 215 16% 47%;
+    --status-verified: 38 92% 50%;
+    --status-progress: 199 89% 48%;
+    --status-resolved: 142 71% 45%;
+    --status-escalated: 0 84% 60%;
+    --priority-low: 142 71% 45%;
+    --priority-medium: 38 92% 50%;
+    --priority-high: 0 84% 60%;
+  }
+
+  .dark {
+    --primary: 199 89% 55%;
+    --primary-foreground: 222 47% 11%;
+    --background: 222 47% 6%;
+    --foreground: 210 40% 98%;
+    --card: 222 40% 9%;
+    --card-foreground: 210 40% 98%;
+    --secondary: 222 35% 12%;
+    --secondary-foreground: 210 40% 90%;
+    --muted: 222 30% 14%;
+    --muted-foreground: 215 20% 55%;
+    --accent: 199 89% 55%;
+    --accent-foreground: 222 47% 11%;
+    --destructive: 0 62% 50%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 222 30% 15%;
+    --input: 222 30% 15%;
+    --ring: 199 89% 55%;
+    --sidebar-background: 222 50% 5%;
+    --sidebar-foreground: 210 40% 98%;
+    --sidebar-primary: 199 89% 55%;
+    --sidebar-primary-foreground: 222 47% 11%;
+    --sidebar-accent: 222 35% 12%;
+    --sidebar-accent-foreground: 210 40% 98%;
+    --sidebar-border: 222 30% 15%;
+    --sidebar-ring: 199 89% 55%;
+    --sidebar-foreground: 210 40% 98%;
+  }
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { @apply scroll-smooth; }
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "rlig" 1, "calt" 1;
+  }
+}
+
+@layer components {
+  .glass-panel {
+    @apply bg-card/70 backdrop-blur-2xl border border-white/10 shadow-2xl;
+  }
+  .command-card {
+    @apply rounded-2xl border border-border/60 bg-card/80 backdrop-blur-xl p-6 transition-all duration-300;
+    @apply hover:border-primary/40 hover:shadow-lg hover:shadow-primary/5;
+  }
+  .kpi-card {
+    @apply rounded-xl border border-border/50 bg-gradient-to-br from-card to-card/80 p-5;
+    @apply transition-all duration-300 hover:scale-[1.02] hover:shadow-xl;
+  }
+  .status-dot {
+    @apply w-2.5 h-2.5 rounded-full;
+  }
+  .gradient-mesh {
+    background: radial-gradient(at 40% 20%, hsl(var(--primary) / 0.15) 0px, transparent 50%),
+                radial-gradient(at 80% 0%, hsl(var(--accent) / 0.1) 0px, transparent 50%),
+                radial-gradient(at 0% 50%, hsl(var(--primary) / 0.08) 0px, transparent 50%);
+  }
+  .map-container .leaflet-marker-icon.custom-marker {
+    background: transparent !important;
+    border: none !important;
+  }
+}
+
+@layer utilities {
+  .text-balance { text-wrap: balance; }
+  .font-mono { font-family: 'JetBrains Mono', monospace; }
+  @keyframes float {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-4px); }
+  }
+  .animate-float {
+    animation: float 3s ease-in-out infinite;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+/* Google Translate: hide default banner, we use our own language selector */
+.goog-te-banner-frame, iframe.skiptranslate, body > .skiptranslate { display: none !important; }
+body { top: 0 !important; }
+.goog-te-gadget { position: absolute !important; left: -9999px !important; width: 1px !important; height: 1px !important; overflow: hidden !important; visibility: hidden !important; }
